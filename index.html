@@ -6,10 +6,10 @@
 <title>MOOD AZ</title>
 <meta name="claude:search" content="A glossy Y2K pink-chrome website for a personalised gift magazine brand, where you are the cover star. Visitors browse three magazine editions, see every page inside each issue, read a photo guide, and fill an order form that sends the order by WhatsApp or Instagram. Looks like an early-2000s celebrity magazine with animated chrome lettering, stickers and sparkles.">
 <style>
-@font-face{font-family:'SEN Archivo';src:url(fonts/SenArchivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-@font-face{font-family:'SEN Playfair';src:url(fonts/SenPlayfair.woff2) format('woff2');font-weight:400 900;font-display:swap}
-@font-face{font-family:'SEN Playfair';src:url(fonts/SenPlayfairItalic.woff2) format('woff2');font-weight:400 900;font-style:italic;font-display:swap}
-@font-face{font-family:'SEN Montserrat';src:url(fonts/SenMontserrat.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'SEN Archivo';src:url(SenArchivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:'SEN Playfair';src:url(SenPlayfair.woff2) format('woff2');font-weight:400 900;font-display:swap}
+@font-face{font-family:'SEN Playfair';src:url(SenPlayfairItalic.woff2) format('woff2');font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:'SEN Montserrat';src:url(SenMontserrat.woff2) format('woff2');font-weight:100 900;font-display:swap}
 :root{color-scheme:light;--pink:#FF65B9;--lav:#D9B8FF;--aqua:#B9F2F0;--butter:#FFF2C7;--pearl:#F9F5F1;--ink:#29232F;--disp:'SEN Archivo','SEN Montserrat',Impact,sans-serif;--serif:'SEN Playfair',Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
@@ -569,7 +569,7 @@ function render(){
     const prevName = e.id==='iconic' ? 'Mini' : 'Iconic';
     return `<article class="ed ${e.cls} reveal${inn}" id="ed-${e.id}">
   ${e.id==='iconic' ? `<div class="badge">${d.best}</div>` : ''}
-  <button class="ex" type="button" data-view="${e.id}" aria-label="${d.example}: ${e.name}"><img src="samples/${e.id}/01.jpg" alt="" loading="lazy"><span>${d.example}</span></button>
+  <button class="ex" type="button" data-view="${e.id}" aria-label="${d.example}: ${e.name}"><img src="${e.id}/01.jpg" alt="" loading="lazy"><span>${d.example}</span></button>
   <div class="top"><span class="pgs">${e.pages} ${d.pages}</span><span class="tag">${e.tag[L]}</span></div>
   <div class="bar" aria-hidden="true"><i style="width:${e.pages/45*100}%"></i></div>
   <h3 ${e.id==='superstar'?'class="chrome" style="-webkit-text-stroke:0"':''}>${e.name}</h3>
@@ -679,7 +679,7 @@ function openViewer(id){
   $('#vorder').textContent = `${d.order} ${e.short} · ${e.price} AZN`;
   $('#vorder').dataset.pick = id;
   $('#vprev').setAttribute('aria-label', d.prev); $('#vnext').setAttribute('aria-label', d.next);
-  vtr.innerHTML = Array.from({length: e.pages}, (_, i) => `<figure><img src="samples/${id}/${String(i+1).padStart(2,'0')}.jpg" alt="${e.name} ${i+1}" loading="${i < 3 ? 'eager' : 'lazy'}"></figure>`).join('');
+  vtr.innerHTML = Array.from({length: e.pages}, (_, i) => `<figure><img src="${id}/${String(i+1).padStart(2,'0')}.jpg" alt="${e.name} ${i+1}" loading="${i < 3 ? 'eager' : 'lazy'}"></figure>`).join('');
   $('#viewer').hidden = false;
   vtr.scrollLeft = 0; vCount();
   $('#vclose').focus();
