@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOOD AZ</title>
+<meta name="claude:search" content="A glossy Y2K pink-chrome website for a personalised gift magazine brand, where you are the cover star. Visitors browse three magazine editions, see every page inside each issue, read a photo guide, and fill an order form that sends the order by WhatsApp or Instagram. Looks like an early-2000s celebrity magazine with animated chrome lettering, stickers and sparkles.">
+<style>
+@font-face{font-family:'SEN Archivo';src:url(fonts/SenArchivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:'SEN Playfair';src:url(fonts/SenPlayfair.woff2) format('woff2');font-weight:400 900;font-display:swap}
+@font-face{font-family:'SEN Playfair';src:url(fonts/SenPlayfairItalic.woff2) format('woff2');font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:'SEN Montserrat';src:url(fonts/SenMontserrat.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--pink:#FF65B9;--lav:#D9B8FF;--aqua:#B9F2F0;--butter:#FFF2C7;--pearl:#F9F5F1;--ink:#29232F;--disp:'SEN Archivo','SEN Montserrat',Impact,sans-serif;--serif:'SEN Playfair',Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--pearl);color:var(--ink);font:16px/1.6 'SEN Montserrat',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.05}
+h2{font:400 clamp(34px,5vw,52px)/1.05 var(--serif)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(20px,4vw)}
+.band{padding-block:clamp(56px,8vw,110px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--pearl);font:700 15px/1 'SEN Montserrat',sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--pink)}
+.btn.alt{background:var(--pearl);color:var(--ink)}.btn.alt:hover{box-shadow:4px 4px 0 var(--ink)}
+.btn.pink{background:var(--pink);color:var(--ink)}.btn.pink:hover{box-shadow:4px 4px 0 var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.chrome{background:linear-gradient(100deg,#fff 0%,#cfcbd8 18%,#8e889a 30%,#fff 42%,#d6d2de 55%,#9a94a6 68%,#fff 80%,#c9c5d2 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px var(--ink);animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:rgba(249,245,241,.92);backdrop-filter:blur(8px);border-bottom:2px solid var(--ink)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.logo{font:900 28px/1 var(--disp);font-stretch:110%;text-decoration:none;display:flex;align-items:baseline;gap:8px}
+.logo small{font:900 18px/1 var(--disp);font-stretch:110%;color:#b8327c}
+nav .links{display:flex;gap:22px;margin-left:auto;font-weight:600;font-size:15px;white-space:nowrap}
+nav .btn{white-space:nowrap}
+nav .links a{text-decoration:none;padding:8px 0}nav .links a:hover{color:#b8327c}
+nav .btn{min-height:44px;padding:0 20px}
+@media(max-width:1180px){nav .links{display:none}nav .lng{margin-left:auto}}
+@media(max-width:820px){nav .btn{margin-left:auto}}
+.lng{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.lng button{min-width:44px;min-height:40px;border:0;background:transparent;font:800 13px/1 'SEN Montserrat',sans-serif;color:var(--ink);cursor:pointer}
+.lng button[aria-pressed=true]{background:var(--ink);color:var(--pearl)}
+.pop{position:fixed;inset:0;z-index:50;background:rgba(41,35,47,.55);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}
+.pop[hidden]{display:none}
+.pop .box{background:var(--pink);border:2px solid var(--ink);border-radius:28px;box-shadow:12px 12px 0 var(--ink);padding:clamp(24px,5vw,44px);width:min(520px,100%);text-align:center;animation:popin .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes popin{from{transform:scale(.8) rotate(-3deg);opacity:0}}
+.pop .pl{font:900 clamp(64px,16vw,110px)/.9 var(--disp);font-stretch:112%}
+.pop p{font-weight:700;margin:14px 0 22px}
+.pop .ch{display:grid;gap:12px}
+.pop .ch button{display:flex;justify-content:space-between;align-items:center;min-height:60px;padding:0 22px;border:2px solid var(--ink);border-radius:18px;background:var(--pearl);color:var(--ink);cursor:pointer;font:16px 'SEN Montserrat',sans-serif;transition:transform .2s,box-shadow .2s}
+.pop .ch button:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.pop .ch b{font:700 22px/1 var(--serif)}.pop .ch span{font-weight:800}
+@media(max-width:820px){nav .lng{margin-left:auto}nav .lng + .btn{display:none}}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top">MOOD <small>AZ</small></a>
+  <div class="links"><a href="#editions" data-i>Editions &amp; prices</a><a href="#inside" data-i>Inside the issue</a><a href="#how" data-i>How it works</a><a href="#guide" data-i>Photo guide</a></div>
+  <div class="lng" role="group" aria-label="Language"><button type="button" data-lang="az">AZ</button><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button></div>
+  <a class="btn pink" href="#editions" data-i>Choose your edition</a>
+</div></nav>
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popt" hidden>
+  <div class="box">
+    <div class="chrome pl">MOOD</div>
+    <p id="popt">Dil seçin · Выберите язык · Choose your language</p>
+    <div class="ch">
+      <button type="button" data-lang="az"><b>Azərbaycanca</b><span>AZ</span></button>
+      <button type="button" data-lang="ru"><b>Русский</b><span>RU</span></button>
+      <button type="button" data-lang="en"><b>English</b><span>EN</span></button>
+    </div>
+  </div>
+</div>
+
+<style>
+.hero{background:var(--pink);border-bottom:2px solid var(--ink);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:clamp(32px,4vw,56px)}
+.hero h1{font:900 clamp(72px,11vw,156px)/.85 var(--disp);font-stretch:112%;letter-spacing:-.02em}
+.hero .mag{font-weight:700;letter-spacing:.5em;white-space:nowrap;font-size:clamp(14px,2.2vw,26px);margin:10px 0 18px 4px}
+.hero p.lead{font:italic 400 clamp(24px,3vw,34px)/1.15 var(--serif);margin:0 0 10px;max-width:560px}
+.hero p.sub{font-size:16px;max-width:520px;margin:0 0 20px;font-weight:500}
+.pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:560px}
+.pills a{display:flex;flex-direction:column;gap:2px;padding:14px;border:2px solid var(--ink);border-radius:18px;background:var(--pearl);text-decoration:none;transition:transform .2s,box-shadow .2s}
+.pills a:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.pills a.hot{background:var(--ink);color:var(--pearl)}
+.pills b{font:900 18px/1.1 var(--disp);font-stretch:108%}.pills span{font-size:13px;font-weight:600}
+@media(max-width:480px){.pills{grid-template-columns:1fr}}
+.cover{position:relative;aspect-ratio:3/4;max-width:340px;width:100%;justify-self:center;background:var(--pearl);border:2px solid var(--ink);border-radius:8px;box-shadow:14px 14px 0 var(--ink);transform:rotate(3deg);animation:bob 6s ease-in-out infinite;overflow:hidden}
+@keyframes bob{50%{transform:rotate(1deg) translateY(-12px)}}
+.cover .ph{position:absolute;inset:0;background:radial-gradient(circle at 50% 62%,#ffd3ea 0 30%,transparent 31%),linear-gradient(180deg,var(--lav),#ffc6e4)}
+.cover .ph svg{position:absolute;left:50%;bottom:0;width:72%;transform:translateX(-50%)}
+.cover .t{position:absolute;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:flex-start}
+.cover .t b{font:900 clamp(40px,5.4vw,66px)/.85 var(--disp);font-stretch:112%}
+.cover .t span{font-size:11px;font-weight:700;letter-spacing:.15em;text-align:right;line-height:1.6}
+.cover .m{position:absolute;top:clamp(58px,7vw,80px);left:20px;font-size:11px;font-weight:700;letter-spacing:.6em}
+.stk{position:absolute;border:2px solid var(--ink);font-weight:700;font-size:12px;line-height:1.25;text-align:center}
+.s1{left:14px;bottom:30%;background:var(--butter);border-radius:999px;padding:7px 14px;transform:rotate(-7deg)}
+.s2{right:12px;top:40%;width:92px;height:92px;border-radius:50%;background:var(--aqua);display:grid;place-items:center;transform:rotate(10deg);font-size:11px}
+.cover .bt{position:absolute;left:14px;right:14px;bottom:14px;background:var(--pearl);border:2px solid var(--ink);border-radius:12px;padding:8px 12px}
+.cover .bt i{font:italic 700 30px/1 var(--serif);display:block}
+.cover .bt small{font-size:11px;font-weight:700;letter-spacing:.2em}
+.float{position:absolute;pointer-events:none;animation:fl 7s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-18px) rotate(12deg)}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.cover{max-width:330px}}
+</style>
+<header class="hero" id="top">
+  <svg class="float" aria-hidden="true" viewBox="0 0 24 24" style="width:70px;top:8%;left:46%"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z" fill="#F9F5F1" stroke="#29232F" stroke-width=".6"/></svg>
+  <svg class="float" aria-hidden="true" viewBox="0 0 24 24" style="width:34px;top:6%;left:3%;animation-delay:-3s"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z" fill="#FFF2C7" stroke="#29232F" stroke-width="1"/></svg>
+  <svg class="float" aria-hidden="true" viewBox="0 0 24 24" style="width:48px;bottom:8%;left:52%;animation-delay:-1.5s"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3.1 1.7-1.9 3.1-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="#D9B8FF" stroke="#29232F" stroke-width="1"/></svg>
+  <div class="wrap">
+    <div>
+      <h1 class="chrome">MOOD</h1>
+      <div class="mag">AZ · MAGAZINE</div>
+      <p class="lead" data-i>You’re the cover star.</p>
+      <p class="sub" data-i>We don’t just put your pictures on pages. We turn your story into a real 2000s-style celebrity magazine, made for you and about you.</p>
+      <div class="pills">
+        <a href="#ed-mini"><b>MINI</b><span data-i>20 pages · 15 AZN</span></a>
+        <a href="#ed-iconic" class="hot"><b>ICONIC</b><span data-i>30 pages · 25 AZN</span></a>
+        <a href="#ed-superstar"><b>SUPERSTAR</b><span data-i>45 pages · 30 AZN</span></a>
+      </div>
+    </div>
+    <div class="cover" aria-label="Example MOOD magazine cover">
+      <div class="ph"><svg viewBox="0 0 200 220" aria-hidden="true"><path d="M30 220c4-50 34-74 70-74s66 24 70 74z" fill="#29232F"/><path d="M60 92c0-34 18-56 40-56s40 22 40 56c0 26-12 50-40 50S60 118 60 92z" fill="#f2c9b0"/><path d="M52 96c-6-48 14-74 48-74s56 26 48 74c-6-22-14-36-24-44-14 12-40 16-64 14-4 10-6 20-8 30z" fill="#4a2f3a"/><path d="M52 96c-4 40 0 70-14 92 20 0 30-20 32-44zM148 96c4 40 0 70 14 92-20 0-30-20-32-44z" fill="#4a2f3a"/></svg></div>
+      <div class="t"><b class="chrome">MOOD</b><span>ISSUE 01<br>BAKU</span></div>
+      <div class="m">AZ · MAGAZINE</div>
+      <div class="stk s1">★ Main character energy</div>
+      <div class="stk s2">EXCLUSIVE<br>COVER<br>STORY</div>
+      <div class="bt"><i>Your story.</i><small>YOUR ISSUE · YOUR MOMENT</small></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.ticker{background:var(--ink);color:var(--pearl);overflow:hidden;border-bottom:2px solid var(--ink)}
+.ticker div{display:flex;width:max-content;animation:tick 30s linear infinite;padding:14px 0;font:900 18px/1 var(--disp);font-stretch:110%;letter-spacing:.04em}
+.ticker span{padding-right:28px;white-space:nowrap}.ticker em{color:var(--pink);font-style:normal;padding-right:28px}
+@keyframes tick{to{transform:translateX(-50%)}}
+</style>
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+<style>
+#editions{background:#fff;border-bottom:2px solid var(--ink)}
+#editions .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:44px}
+#editions h2{font-size:clamp(40px,6vw,68px)}
+#editions .head p{margin:0;max-width:420px;font-weight:500}
+.eds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch;max-width:960px;margin:0 auto}
+.ed{position:relative;border:2px solid var(--ink);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:9px;background:#fff;transition:transform .25s,box-shadow .25s;overflow:hidden;transform:perspective(900px) rotateX(var(--rx,0)) rotateY(var(--ry,0))}
+.ed:hover{box-shadow:10px 10px 0 var(--ink)}
+.ed::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.65) 50%,transparent 65%);transform:translateX(-120%);transition:transform .8s;pointer-events:none}
+.ed:hover::after{transform:translateX(120%)}
+.ed.ic{background:var(--pink)}.ed.ss{background:var(--ink);color:var(--pearl)}
+.ed .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{border:2px solid currentColor;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+.ed .pgs{font:900 15px/1 var(--disp);font-stretch:110%}
+.ed h3{font:900 clamp(22px,2.2vw,27px)/1 var(--disp);font-stretch:108%}
+.ed .sub{font-size:11px;font-weight:700;letter-spacing:.08em}
+.ed .price{font:700 44px/1 var(--serif)}.ed .price small{font-size:16px}
+.ss .price{color:var(--pink)}
+.ed p{margin:0;flex-grow:1;font-size:14px;line-height:1.5}
+.ed .pp{font-size:13px;opacity:.85}
+.badge{position:absolute;top:14px;right:-44px;transform:rotate(35deg);background:var(--butter);color:var(--ink);border-block:2px solid var(--ink);padding:6px 48px;font-size:12px;font-weight:800}
+.ed .btn{width:100%;min-height:42px;font-size:14px;padding:0 14px}.ss .btn{background:var(--pink);color:var(--ink);border-color:var(--pink)}
+.ed .btns{display:grid;gap:8px}.ed .more{background:transparent;color:inherit;border-color:currentColor}
+.ss .btn.more{background:transparent;color:var(--pearl);border-color:var(--pearl)}
+.ex{aspect-ratio:4/3;border:2px solid var(--ink);border-radius:18px;display:grid;place-items:center;text-align:center;font-size:13px;font-weight:700;padding:16px;background:repeating-linear-gradient(135deg,var(--c1) 0 14px,var(--c2) 14px 28px);color:var(--ink)}
+.ex{position:relative;cursor:pointer;padding:0;overflow:hidden;aspect-ratio:680/962;width:min(130px,48%);align-self:center;background:#0C0A0D;font:inherit;box-shadow:6px 6px 0 var(--ink);transform:rotate(-2deg)}
+.ex:hover{transform:rotate(0)}
+.ex img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:14px;transition:transform .5s}
+.ex:hover img{transform:scale(1.04)}
+.ex span{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);white-space:nowrap;background:var(--pearl);border:2px solid var(--ink);border-radius:999px;padding:5px 10px;font-weight:700;font-size:12px}
+.viewer{position:fixed;inset:0;z-index:60;background:rgba(12,10,13,.92);display:flex;align-items:center;justify-content:center;padding:16px}
+.viewer[hidden]{display:none}
+.vbox{width:min(1200px,100%);display:flex;flex-direction:column;gap:14px;color:var(--pearl)}
+.vhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.vhead h3{font:900 clamp(24px,3vw,34px)/1.05 var(--disp);font-stretch:108%;margin:0}
+.vhead p{margin:6px 0 0;font-size:14px;opacity:.85}
+.vx{width:48px;height:48px;flex:none;border-radius:50%;border:2px solid var(--pearl);background:transparent;color:var(--pearl);font-size:26px;line-height:1;cursor:pointer}
+.vtrack{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin;scrollbar-color:var(--pearl) transparent}
+.vtrack:focus-visible{outline:3px solid var(--pink)}
+.vtrack figure{margin:0;flex:0 0 auto;scroll-snap-align:center;height:min(68vh,760px);aspect-ratio:680/962;background:#1c171c}
+.vtrack img{width:100%;height:100%;object-fit:contain;display:block}
+.vfoot{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.vfoot .nb{background:var(--pearl)}
+#vcount{min-width:80px;text-align:center;font-weight:700}
+@media(max-width:600px){.vtrack figure{height:auto;width:86vw}}
+.bar{height:12px;border:2px solid currentColor;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:currentColor}
+.ed ul{margin:0;padding:0;list-style:none;display:grid;gap:2px;font-size:13px}
+.ed li::before{content:"✦ ";color:var(--pink)}.ic li::before{color:var(--ink)}
+.ed li.all{font-weight:700}
+@media(max-width:900px){.eds{grid-template-columns:1fr}}
+</style>
+<section class="band" id="editions"><div class="wrap">
+  <div class="head reveal"><h2 data-i>Choose your edition</h2><p data-i>Three sizes of real magazine, each one designed page by page around one person: their photos, their story, their era.</p></div>
+  <div class="eds" id="eds"></div>
+</div></section>
+
+<style>
+#inside{background:var(--lav);border-block:2px solid var(--ink)}
+#inside .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:10px}
+#inside .head p{margin:0;max-width:440px;font-weight:500}
+.shelf{margin-top:44px}
+.sh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin-bottom:18px}
+.sh h3{font:900 clamp(30px,4vw,44px)/1 var(--disp);font-stretch:108%}
+.sh .meta{font-weight:700;font-size:14px;margin-top:6px}
+.sh .ctl{display:flex;gap:10px;align-items:center}
+.nb{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:var(--pearl);color:var(--ink);cursor:pointer;display:grid;place-items:center;font:900 20px/1 var(--disp)}
+.nb:hover{background:var(--ink);color:var(--pearl)}
+.sh .btn{min-height:48px}
+.track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 6px 26px;margin-inline:-6px;scrollbar-width:thin;scrollbar-color:var(--ink) transparent}
+.track:focus-visible{outline:3px solid var(--ink)}
+.pg{flex:0 0 clamp(210px,24vw,250px);aspect-ratio:3/4;scroll-snap-align:start;background:var(--pearl);border:2px solid var(--ink);border-radius:6px;box-shadow:7px 7px 0 var(--ink);padding:14px;display:flex;flex-direction:column;gap:8px;position:relative;transition:transform .25s}
+.pg:hover{transform:translateY(-6px) rotate(-1deg)}
+.pg .hd{display:flex;justify-content:space-between;font-size:10px;font-weight:700;letter-spacing:.14em;border-bottom:1.5px solid currentColor;padding-bottom:6px}
+.pg h4{margin:0;font:700 19px/1.1 var(--serif)}
+.pg p{margin:0;font-size:13px;line-height:1.4;padding-right:30px}
+.pg.in p{padding-right:0}
+.pg .no{position:absolute;right:12px;bottom:8px;font:900 34px/1 var(--disp);font-stretch:110%;opacity:.18}
+.lay{flex:1 1 auto;min-height:0;display:grid;gap:6px}
+.lay i{display:block;border:1.5px solid var(--ink);border-radius:3px;background:var(--ph)}
+.lay b{display:block;height:6px;border-radius:3px;background:currentColor;opacity:.22}
+.v0{grid-template-rows:1fr}.v1{grid-template-columns:1fr 1fr}.v2{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.v3{grid-template-columns:1.2fr 1fr;align-content:stretch}.v3 div{display:grid;gap:6px;align-content:center}
+.v4{place-items:center}.v4 i{width:62%;aspect-ratio:1;border-radius:50%}
+.v5{align-content:center;gap:8px}.v5 b:nth-child(3n){width:70%}
+.v6{align-content:center;gap:7px}.v6 span{display:flex;gap:6px;align-items:center}.v6 span::before{content:"✦";font-size:11px;color:var(--acc)}.v6 b{flex:1}
+.v7{position:relative}.v7 i{position:absolute;width:52%;height:62%;background:var(--ph);box-shadow:0 0 0 4px #fff,0 0 0 5.5px var(--ink)}.v7 i:nth-child(1){left:4%;top:8%;transform:rotate(-8deg)}.v7 i:nth-child(2){right:4%;top:22%;transform:rotate(7deg)}
+.vc{position:relative;border:1.5px solid var(--ink);border-radius:3px;background:var(--ph);overflow:hidden}.vc span{position:absolute;top:6px;left:8px;font:900 30px/1 var(--disp);font-stretch:110%;color:var(--pearl);-webkit-text-stroke:1.5px var(--ink)}
+.pg.mn{--ph:linear-gradient(160deg,#B9F2F0,#fff);--acc:#29232F}
+.pg.ic{--ph:linear-gradient(160deg,#FF65B9,#ffd1ea);--acc:#FF65B9}
+.pg.ss{background:var(--ink);color:var(--pearl);box-shadow:7px 7px 0 var(--pink);--ph:linear-gradient(160deg,#D9B8FF,#FF65B9);--acc:#FF65B9}
+.pg.ss .lay i{border-color:var(--pearl)}
+.pg.in{justify-content:center;gap:12px}.pg.in strong{font:900 28px/1 var(--disp);font-stretch:108%}
+.pg.in.ic{background:var(--pink)}.pg.in.ss{background:var(--lav);color:var(--ink);box-shadow:7px 7px 0 var(--ink)}
+.swipe{font-size:13px;font-weight:700;margin:4px 0 0}
+.change{margin-top:30px;background:var(--butter);border:2px solid var(--ink);border-radius:24px;padding:24px 28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;align-items:center}
+.change h3{font:900 clamp(26px,3vw,34px)/1.05 var(--disp);font-stretch:108%}
+.change ul{margin:0;padding-left:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 24px;font-size:15px}
+@media(max-width:820px){.change{grid-template-columns:1fr}.change ul{grid-template-columns:1fr}}
+</style>
+<section class="band" id="inside"><div class="wrap">
+  <div class="head reveal"><h2 data-i>Inside the issue</h2><p data-i>Flip through every page. Iconic and Superstar include all the pages before them, plus their own exclusives.</p></div>
+  <div id="shelves"></div>
+  <div class="change reveal">
+    <h3 data-i>Every page and design is changeable.</h3>
+    <ul>
+      <li data-i>Don’t want a fashion page? Swap it for travel.</li>
+      <li data-i>More friendship photos? They get more space.</li>
+      <li data-i>A magazine for your mum? Family memories replace the celebrity pages.</li>
+      <li data-i>Graduation issue? School memories, achievements and classmates.</li>
+      <li data-i>The design is yours too: luxury night, Y2K pink, minimalist, vintage or your own idea.</li>
+    </ul>
+  </div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:40px;counter-reset:s}
+.step{border:2px solid var(--ink);border-radius:22px;padding:22px;background:#fff;position:relative}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--c);font:900 20px/1 var(--disp);margin-bottom:14px}
+.step h3{font:700 21px/1.15 var(--serif);margin-bottom:6px}
+.step p{margin:0;font-size:14px;line-height:1.5}
+@media(max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band" id="how"><div class="wrap">
+  <h2 class="reveal" data-i>How it works</h2>
+  <div class="steps">
+    <div class="step reveal" style="--c:var(--aqua)"><h3 data-i>Pick an edition</h3><p data-i>Mini, Iconic or Superstar, depending on the occasion and how much story you want to tell.</p></div>
+    <div class="step reveal" style="--c:var(--pink)"><h3 data-i>Fill the order form</h3><p data-i>Who it’s for, the occasion, language, aesthetic and any page changes.</p></div>
+    <div class="step reveal" style="--c:var(--butter)"><h3 data-i>Message me</h3><p data-i>One tap sends your order to me on WhatsApp or Instagram. I reply with the card details for payment.</p></div>
+    <div class="step reveal" style="--c:var(--lav)"><h3 data-i>Send your photos</h3><p data-i>Drop the photos and messages in the same chat, following the photo guide below.</p></div>
+    <div class="step reveal" style="--c:var(--pink)"><h3 data-i>Meet the cover star</h3><p data-i>Your magazine is designed, printed and wrapped in pink tissue, ready to gift.</p></div>
+  </div>
+</div></section>
+
+<style>
+#guide{background:var(--ink);color:var(--pearl)}
+#guide .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:48px;margin-top:10px}
+#guide h2 + p{font:italic 400 22px/1.3 var(--serif);color:var(--pink);margin:12px 0 0}
+.need{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.need div{border:2px solid var(--pearl);border-radius:20px;padding:18px}
+.need b{display:block;font:700 19px/1.2 var(--serif);margin-bottom:6px}
+.need span{font-size:14px;line-height:1.5}
+.rules{margin:26px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.rules li{padding-left:28px;position:relative;font-size:15px}
+.rules li::before{content:"✦";position:absolute;left:0;color:var(--pink)}
+#guide small{display:block;margin-top:18px;opacity:.8;font-size:14px}
+@media(max-width:820px){#guide .grid{grid-template-columns:1fr}}
+</style>
+<section class="band" id="guide"><div class="wrap">
+  <div class="grid">
+    <div class="reveal">
+      <h2 data-i>Photo submission guide</h2>
+      <p data-i>Let’s make your issue iconic ♡</p>
+      <ul class="rules">
+        <li data-i>Send original-quality photos whenever possible.</li>
+        <li data-i>Avoid low-resolution screenshots.</li>
+        <li data-i>Skip heavy filters if you want natural-looking layouts.</li>
+        <li data-i>Tell me the names of people in group photos.</li>
+        <li data-i>Label special photos you want on particular pages.</li>
+        <li data-i>Only send photos and messages you have permission to share in the gift magazine.</li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <div class="need">
+        <div><b data-i>Portrait photos</b><span data-i>5–10 clear photos of the person: selfies plus full or half-body portraits.</span></div>
+        <div><b data-i>Friends &amp; family</b><span data-i>5–10 pictures with friends, siblings or family, depending on the edition.</span></div>
+        <div><b data-i>Childhood &amp; memories</b><span data-i>3–5 childhood pictures and photos from important occasions.</span></div>
+        <div><b data-i>Aesthetic &amp; interests</b><span data-i>Favourite outfits, artists, songs, movies, food, places and inspiration pictures.</span></div>
+        <div><b data-i>Personal messages</b><span data-i>Letters, funny stories, quotes, birthday wishes and dedications.</span></div>
+      </div>
+      <small data-i>Photo amounts are flexible. I’ll tell you exactly what your edition needs once you order.</small>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#order .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:start;margin-top:34px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;background:#fff;border:2px solid var(--ink);border-radius:28px;padding:clamp(20px,3vw,34px)}
+.f{display:flex;flex-direction:column;gap:7px}.f.w{grid-column:1/-1}
+label,legend{font-weight:700;font-size:14px}
+input,select,textarea{font:16px/1.4 'SEN Montserrat',sans-serif;color:var(--ink);background:var(--pearl);border:2px solid var(--ink);border-radius:14px;padding:12px 14px;min-height:50px;width:100%}
+textarea{min-height:96px;resize:vertical}
+fieldset{border:0;padding:0;margin:0;grid-column:1/-1}
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
+.pk label{border:2px solid var(--ink);border-radius:16px;padding:12px;cursor:pointer;display:flex;flex-direction:column;gap:2px;font-weight:600;background:var(--pearl)}
+.pk input{position:absolute;opacity:0;width:1px;height:1px}
+.pk b{font:900 17px/1.1 var(--disp);font-stretch:108%}
+.pk label:has(input:checked){background:var(--pink);box-shadow:4px 4px 0 var(--ink)}
+.pk label:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.ticket{position:sticky;top:90px;background:var(--pink);border:2px solid var(--ink);border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:14px;box-shadow:10px 10px 0 var(--ink)}
+.ticket h3{font:900 30px/1 var(--disp);font-stretch:110%}
+.ticket pre{margin:0;background:var(--pearl);border:2px solid var(--ink);border-radius:16px;padding:16px;font:14px/1.55 'SEN Montserrat',sans-serif;white-space:pre-wrap;max-height:340px;overflow:auto}
+.ticket .btn{width:100%}
+.ticket .wa{background:#1f8f4e;border-color:var(--ink);color:#fff}
+.ticket p{margin:0;font-size:14px;line-height:1.5}
+#msg{font-weight:700;min-height:1.5em}
+@media(max-width:900px){#order .grid{grid-template-columns:1fr}.ticket{position:static}}
+@media(max-width:560px){form{grid-template-columns:1fr}.pk{grid-template-columns:1fr}}
+</style>
+<section class="band" id="order"><div class="wrap">
+  <h2 class="reveal" data-i>Order your issue</h2>
+  <p style="max-width:620px;font-weight:500;margin:14px 0 0" data-i>Every detail helps me create your perfect issue. Fill this in, tap send, and we’ll finish everything in the chat: payment, photos and any questions.</p>
+  <div class="grid">
+    <form id="form" novalidate>
+      <div class="f"><label for="who" data-i>Your name</label><input id="who" autocomplete="name" placeholder="e.g. Leyla" data-ip></div>
+      <div class="f"><label for="star" data-i>Who is the magazine about?</label><input id="star" placeholder="The cover star’s name" data-ip></div>
+      <fieldset><legend data-i>Choose an edition</legend>
+        <div class="pk" id="pk"></div>
+      </fieldset>
+      <div class="f"><label for="occ" data-i>Occasion</label><select id="occ"><option data-i>Birthday</option><option data-i>Best friend gift</option><option data-i>Anniversary</option><option data-i>Graduation</option><option data-i>Mother’s or Father’s Day</option><option data-i>Just because</option><option data-i>Other</option></select></div>
+      <div class="f"><label for="date" data-i>Needed by</label><input id="date" type="date"></div>
+      <div class="f"><label for="lang" data-i>Magazine language</label><select id="lang"><option data-i>Azerbaijani</option><option data-i>English</option><option data-i>Russian</option><option data-i>Both</option></select></div>
+      <div class="f"><label for="aes" data-i>Preferred aesthetic</label><select id="aes"><option data-i>Y2K / 2000s</option><option data-i>Pink and girly</option><option data-i>Luxury editorial</option><option data-i>Luxury night</option><option data-i>Minimalist</option><option data-i>Vintage</option><option data-i>Custom / my own idea</option></select></div>
+      <div class="f w"><label for="req" data-i>Special requests or page changes</label><textarea id="req" placeholder="e.g. swap Fashion Files for more travel pages" data-ip></textarea></div>
+      <div class="f w"><label for="more" data-i>Anything else I should know?</label><textarea id="more"></textarea></div>
+    </form>
+    <aside class="ticket" aria-live="polite">
+      <h3 data-i>Your order</h3>
+      <pre id="out"></pre>
+      <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener" data-i>Send on WhatsApp</a>
+      <a class="btn" id="ig" href="#" target="_blank" rel="noopener" data-i>Copy &amp; open Instagram DM</a>
+      <button class="btn alt" id="copy" type="button" data-i>Copy order details</button>
+      <p id="msg" role="status"></p>
+      <p data-i>I’ll reply with the card details for payment. Send your photos in the same chat.</p>
+    </aside>
+  </div>
+</div></section>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vt" hidden>
+  <div class="vbox">
+    <div class="vhead"><div><h3 id="vt"></h3><p id="vnote"></p></div><button class="vx" id="vclose" type="button" aria-label="Close">×</button></div>
+    <div class="vtrack" id="vtrack" tabindex="0"></div>
+    <div class="vfoot"><button class="nb" id="vprev" type="button" aria-label="Previous page">←</button><span id="vcount"></span><button class="nb" id="vnext" type="button" aria-label="Next page">→</button><a class="btn pink" id="vorder" href="#order"></a></div>
+  </div>
+</div>
+
+<style>
+footer{background:var(--pink);border-top:2px solid var(--ink);padding-block:48px 36px}
+footer .big{font:900 clamp(56px,11vw,160px)/.9 var(--disp);font-stretch:112%;text-align:center}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;margin-top:28px;font-weight:700;font-size:14px}
+footer i{font-family:var(--serif);font-size:20px;font-weight:400}
+</style>
+<footer><div class="wrap">
+  <div class="big chrome">MOOD AZ</div>
+  <div class="row"><span>MOOD AZ</span><i data-i>Your life deserves a magazine.</i><span>BAKU · AZERBAIJAN</span></div>
+</div></footer>
+
+<script>
+{
+// ✦ Put your real details here ✦
+const WHATSAPP = '994000000000';   // your number, digits only, with 994
+const INSTAGRAM = 'moodaz';        // your Instagram username, without @
+
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+// ---------- fixed text on the page (English is what's written in the HTML) ----------
+const T = {
+az: {
+"Editions & prices":"Buraxılışlar və qiymətlər","Inside the issue":"Jurnalın içində","How it works":"Necə işləyir","Photo guide":"Foto bələdçi",
+"Choose your edition":"Buraxılışını seç","You’re the cover star.":"Üz qabığının ulduzu sənsən.",
+"We don’t just put your pictures on pages. We turn your story into a real 2000s-style celebrity magazine, made for you and about you.":"Biz sadəcə şəkillərini səhifələrə yerləşdirmirik. Hekayəni sənin üçün və sənin haqqında hazırlanmış əsl 2000-ci illər üslubunda məşhur jurnalına çeviririk.",
+"20 pages · 15 AZN":"20 səhifə · 15 AZN","30 pages · 25 AZN":"30 səhifə · 25 AZN","45 pages · 30 AZN":"45 səhifə · 30 AZN",
+"Three sizes of real magazine, each one designed page by page around one person: their photos, their story, their era.":"Əsl jurnalın üç ölçüsü — hər biri bir insanın ətrafında səhifə-səhifə hazırlanır: onun şəkilləri, hekayəsi, dövrü.",
+"Flip through every page. Iconic and Superstar include all the pages before them, plus their own exclusives.":"Hər səhifəni vərəqlə. Iconic və Superstar özündən əvvəlki bütün səhifələri və öz eksklüziv səhifələrini əhatə edir.",
+"Every page and design is changeable.":"Hər səhifə və dizayn dəyişdirilə bilər.",
+"Don’t want a fashion page? Swap it for travel.":"Moda səhifəsi istəmirsən? Onu səyahətlə əvəz et.",
+"More friendship photos? They get more space.":"Daha çox dostluq şəkli? Onlara daha çox yer veririk.",
+"A magazine for your mum? Family memories replace the celebrity pages.":"Anan üçün jurnal? Məşhur səhifələrini ailə xatirələri əvəz edir.",
+"Graduation issue? School memories, achievements and classmates.":"Məzuniyyət buraxılışı? Məktəb xatirələri, nailiyyətlər və sinif yoldaşları.",
+"The design is yours too: luxury night, Y2K pink, minimalist, vintage or your own idea.":"Dizayn da sənin seçimindir: lüks gecə, Y2K çəhrayı, minimalist, vintaj və ya öz ideyan.",
+"Pick an edition":"Buraxılışı seç","Mini, Iconic or Superstar, depending on the occasion and how much story you want to tell.":"Münasibətə və nə qədər hekayə danışmaq istədiyinə görə Mini, Iconic və ya Superstar.",
+"Fill the order form":"Sifariş formasını doldur","Who it’s for, the occasion, language, aesthetic and any page changes.":"Kim üçündür, münasibət, dil, estetika və səhifə dəyişiklikləri.",
+"Message me":"Mənə yaz","One tap sends your order to me on WhatsApp or Instagram. I reply with the card details for payment.":"Bir toxunuşla sifarişin WhatsApp və ya Instagram-da mənə gəlir. Ödəniş üçün kart məlumatlarını göndərirəm.",
+"Send your photos":"Şəkillərini göndər","Drop the photos and messages in the same chat, following the photo guide below.":"Aşağıdakı foto bələdçiyə uyğun olaraq şəkilləri və mesajları eyni çata göndər.",
+"Meet the cover star":"Üz qabığının ulduzu hazırdır","Your magazine is designed, printed and wrapped in pink tissue, ready to gift.":"Jurnalın dizayn olunur, çap edilir və hədiyyəyə hazır şəkildə çəhrayı kağıza bükülür.",
+"Photo submission guide":"Şəkil göndərmə bələdçisi","Let’s make your issue iconic ♡":"Gəl buraxılışını ikonik edək ♡",
+"Send original-quality photos whenever possible.":"Mümkün olduqca orijinal keyfiyyətdə şəkillər göndər.","Avoid low-resolution screenshots.":"Aşağı keyfiyyətli skrinşotlardan qaç.",
+"Skip heavy filters if you want natural-looking layouts.":"Təbii görünüş istəyirsənsə, ağır filtrlərdən istifadə etmə.","Tell me the names of people in group photos.":"Qrup şəkillərindəki insanların adlarını yaz.",
+"Label special photos you want on particular pages.":"Müəyyən səhifədə olmasını istədiyin şəkilləri qeyd et.",
+"Only send photos and messages you have permission to share in the gift magazine.":"Yalnız hədiyyə jurnalında paylaşmağa icazən olan şəkil və mesajları göndər.",
+"Portrait photos":"Portret şəkilləri","5–10 clear photos of the person: selfies plus full or half-body portraits.":"Şəxsin 5–10 aydın şəkli: selfilər, tam və ya yarım boy portretlər.",
+"Friends & family":"Dostlar və ailə","5–10 pictures with friends, siblings or family, depending on the edition.":"Buraxılışdan asılı olaraq dostlar, bacı-qardaş və ya ailə ilə 5–10 şəkil.",
+"Childhood & memories":"Uşaqlıq və xatirələr","3–5 childhood pictures and photos from important occasions.":"3–5 uşaqlıq şəkli və mühüm hadisələrdən fotolar.",
+"Aesthetic & interests":"Estetika və maraqlar","Favourite outfits, artists, songs, movies, food, places and inspiration pictures.":"Sevimli geyimlər, ifaçılar, mahnılar, filmlər, yeməklər, yerlər və ilham şəkilləri.",
+"Personal messages":"Şəxsi mesajlar","Letters, funny stories, quotes, birthday wishes and dedications.":"Məktublar, gülməli hekayələr, sitatlar, ad günü təbrikləri və ithaflar.",
+"Photo amounts are flexible. I’ll tell you exactly what your edition needs once you order.":"Şəkil sayı çevikdir. Sifarişdən sonra buraxılışın üçün nə lazım olduğunu dəqiq deyəcəyəm.",
+"Order your issue":"Buraxılışını sifariş et",
+"Every detail helps me create your perfect issue. Fill this in, tap send, and we’ll finish everything in the chat: payment, photos and any questions.":"Hər detal mükəmməl buraxılış yaratmağıma kömək edir. Formanı doldur, göndər düyməsinə toxun, qalan hər şeyi — ödəniş, şəkillər və suallar — çatda həll edək.",
+"Your name":"Adın","Who is the magazine about?":"Jurnal kim haqqındadır?","Choose an edition":"Buraxılışı seç","Occasion":"Münasibət","Needed by":"Hansı tarixə lazımdır",
+"Magazine language":"Jurnalın dili","Preferred aesthetic":"İstədiyin estetika","Special requests or page changes":"Xüsusi istəklər və ya səhifə dəyişiklikləri","Anything else I should know?":"Bilməli olduğum başqa nə var?",
+"Birthday":"Ad günü","Best friend gift":"Ən yaxın dosta hədiyyə","Anniversary":"İldönümü","Graduation":"Məzuniyyət","Mother’s or Father’s Day":"Analar və ya Atalar günü","Just because":"Səbəbsiz, sadəcə belə","Other":"Digər",
+"Azerbaijani":"Azərbaycan dili","English":"İngilis dili","Russian":"Rus dili","Both":"Hər ikisi",
+"Y2K / 2000s":"Y2K / 2000-ci illər","Pink and girly":"Çəhrayı və qızsayağı","Luxury editorial":"Lüks redaksiya üslubu","Luxury night":"Lüks gecə","Minimalist":"Minimalist","Vintage":"Vintaj","Custom / my own idea":"Fərdi / öz ideyam",
+"Your order":"Sifarişin","Send on WhatsApp":"WhatsApp-da göndər","Copy & open Instagram DM":"Kopyala və Instagram DM-i aç","Copy order details":"Sifariş məlumatlarını kopyala",
+"I’ll reply with the card details for payment. Send your photos in the same chat.":"Ödəniş üçün kart məlumatları ilə cavab verəcəyəm. Şəkillərini eyni çata göndər.",
+"Your life deserves a magazine.":"Sənin həyatın jurnala layiqdir.",
+"e.g. Leyla":"məs. Leyla","The cover star’s name":"Üz qabığı ulduzunun adı","e.g. swap Fashion Files for more travel pages":"məs. Moda fayllarını daha çox səyahət səhifəsi ilə əvəz et"
+},
+ru: {
+"Editions & prices":"Выпуски и цены","Inside the issue":"Внутри выпуска","How it works":"Как это работает","Photo guide":"Гид по фото",
+"Choose your edition":"Выбери свой выпуск","You’re the cover star.":"Звезда обложки — ты.",
+"We don’t just put your pictures on pages. We turn your story into a real 2000s-style celebrity magazine, made for you and about you.":"Мы не просто размещаем твои фото на страницах. Мы превращаем твою историю в настоящий звёздный журнал в стиле 2000-х — сделанный для тебя и о тебе.",
+"20 pages · 15 AZN":"20 страниц · 15 AZN","30 pages · 25 AZN":"30 страниц · 25 AZN","45 pages · 30 AZN":"45 страниц · 30 AZN",
+"Three sizes of real magazine, each one designed page by page around one person: their photos, their story, their era.":"Три формата настоящего журнала, каждый создаётся страница за страницей вокруг одного человека: его фото, его история, его эпоха.",
+"Flip through every page. Iconic and Superstar include all the pages before them, plus their own exclusives.":"Пролистай каждую страницу. Iconic и Superstar включают все предыдущие страницы плюс свои эксклюзивы.",
+"Every page and design is changeable.":"Любую страницу и дизайн можно изменить.",
+"Don’t want a fashion page? Swap it for travel.":"Не нужна страница о моде? Замени её на путешествия.",
+"More friendship photos? They get more space.":"Больше фото с друзьями? Дадим им больше места.",
+"A magazine for your mum? Family memories replace the celebrity pages.":"Журнал для мамы? Семейные воспоминания заменят звёздные страницы.",
+"Graduation issue? School memories, achievements and classmates.":"Выпускной номер? Школьные воспоминания, достижения и одноклассники.",
+"The design is yours too: luxury night, Y2K pink, minimalist, vintage or your own idea.":"Дизайн тоже выбираешь ты: люксовая ночь, розовый Y2K, минимализм, винтаж или своя идея.",
+"Pick an edition":"Выбери выпуск","Mini, Iconic or Superstar, depending on the occasion and how much story you want to tell.":"Mini, Iconic или Superstar — в зависимости от повода и того, сколько историй хочешь рассказать.",
+"Fill the order form":"Заполни форму заказа","Who it’s for, the occasion, language, aesthetic and any page changes.":"Для кого, повод, язык, эстетика и изменения страниц.",
+"Message me":"Напиши мне","One tap sends your order to me on WhatsApp or Instagram. I reply with the card details for payment.":"Одно нажатие — и заказ приходит мне в WhatsApp или Instagram. Я отвечу реквизитами карты для оплаты.",
+"Send your photos":"Отправь фото","Drop the photos and messages in the same chat, following the photo guide below.":"Отправь фото и послания в тот же чат, следуя гиду по фото ниже.",
+"Meet the cover star":"Встречай звезду обложки","Your magazine is designed, printed and wrapped in pink tissue, ready to gift.":"Твой журнал оформляют, печатают и заворачивают в розовую бумагу — он готов к подарку.",
+"Photo submission guide":"Как отправить фото","Let’s make your issue iconic ♡":"Сделаем твой выпуск культовым ♡",
+"Send original-quality photos whenever possible.":"По возможности отправляй фото в оригинальном качестве.","Avoid low-resolution screenshots.":"Избегай скриншотов низкого качества.",
+"Skip heavy filters if you want natural-looking layouts.":"Не используй сильные фильтры, если хочешь естественную вёрстку.","Tell me the names of people in group photos.":"Подпиши имена людей на групповых фото.",
+"Label special photos you want on particular pages.":"Отметь фото, которые хочешь видеть на определённых страницах.",
+"Only send photos and messages you have permission to share in the gift magazine.":"Отправляй только те фото и послания, которыми можно делиться в подарочном журнале.",
+"Portrait photos":"Портретные фото","5–10 clear photos of the person: selfies plus full or half-body portraits.":"5–10 чётких фото человека: селфи и портреты в полный рост или по пояс.",
+"Friends & family":"Друзья и семья","5–10 pictures with friends, siblings or family, depending on the edition.":"5–10 фото с друзьями, братьями и сёстрами или семьёй — в зависимости от выпуска.",
+"Childhood & memories":"Детство и воспоминания","3–5 childhood pictures and photos from important occasions.":"3–5 детских фото и снимки с важных событий.",
+"Aesthetic & interests":"Эстетика и интересы","Favourite outfits, artists, songs, movies, food, places and inspiration pictures.":"Любимые образы, артисты, песни, фильмы, еда, места и вдохновляющие картинки.",
+"Personal messages":"Личные послания","Letters, funny stories, quotes, birthday wishes and dedications.":"Письма, смешные истории, цитаты, поздравления и посвящения.",
+"Photo amounts are flexible. I’ll tell you exactly what your edition needs once you order.":"Количество фото гибкое. После заказа я точно скажу, что нужно для твоего выпуска.",
+"Order your issue":"Закажи свой выпуск",
+"Every detail helps me create your perfect issue. Fill this in, tap send, and we’ll finish everything in the chat: payment, photos and any questions.":"Каждая деталь помогает мне создать идеальный выпуск. Заполни форму, нажми «отправить», а всё остальное — оплату, фото и вопросы — решим в чате.",
+"Your name":"Твоё имя","Who is the magazine about?":"О ком журнал?","Choose an edition":"Выбери выпуск","Occasion":"Повод","Needed by":"Нужно к дате",
+"Magazine language":"Язык журнала","Preferred aesthetic":"Желаемая эстетика","Special requests or page changes":"Особые пожелания или изменения страниц","Anything else I should know?":"Что ещё мне стоит знать?",
+"Birthday":"День рождения","Best friend gift":"Подарок лучшему другу","Anniversary":"Годовщина","Graduation":"Выпускной","Mother’s or Father’s Day":"День матери или отца","Just because":"Просто так","Other":"Другое",
+"Azerbaijani":"Азербайджанский","English":"Английский","Russian":"Русский","Both":"Два языка",
+"Y2K / 2000s":"Y2K / 2000-е","Pink and girly":"Розовый и девичий","Luxury editorial":"Люксовый эдиториал","Luxury night":"Люксовая ночь","Minimalist":"Минимализм","Vintage":"Винтаж","Custom / my own idea":"Своя идея",
+"Your order":"Твой заказ","Send on WhatsApp":"Отправить в WhatsApp","Copy & open Instagram DM":"Скопировать и открыть Instagram","Copy order details":"Скопировать детали заказа",
+"I’ll reply with the card details for payment. Send your photos in the same chat.":"Я отвечу реквизитами карты для оплаты. Фото отправляй в тот же чат.",
+"Your life deserves a magazine.":"Твоя жизнь достойна журнала.",
+"e.g. Leyla":"напр. Лейла","The cover star’s name":"Имя звезды обложки","e.g. swap Fashion Files for more travel pages":"напр. заменить «Модное досье» на страницы о путешествиях"
+}};
+
+// ---------- text that the script builds ----------
+const ruPages = n => (n%10>=2 && n%10<=4 && (n%100<12 || n%100>14)) ? 'страницы' : (n%10===1 && n%100!==11 ? 'страница' : 'страниц');
+const D = {
+en:{pages:'PAGES',pg:n=>'pages',order:'Order',seeAll:n=>`See all ${n} pages`,plus:x=>`Everything in ${x}, plus:`,more:n=>`+ ${n} more pages`,soon:x=>`Real ${x} issue coming soon`,
+    every:x=>`Everything in ${x}`,intro:(a,n)=>`All ${a} pages before this, plus the ${n} exclusive pages that follow →`,metaMini:'Pages 1–20',meta:(a,b)=>`Pages 1–${a} + exclusives ${a+1}–${b}`,
+    best:'★ BESTSELLER',prev:'Previous',next:'Next',example:'See an example',vnote:'A sample issue: photos and text are examples. Every page and the whole design are made just for you.',vt:(n,p)=>`${n} — sample, ${p} pages`,
+    tick:['YOUR LIFE','YOUR COVER','YOUR ISSUE','NOT FAMOUS? NOT A PROBLEM','MADE FOR YOU. ABOUT YOU','MAIN CHARACTER ENERGY, PRINTED'],
+    m:{hi:'Hi MOOD AZ ♡ I’d like to order:',ed:'Edition',name:'My name',about:'Magazine is about',occ:'Occasion',by:'Needed by',lang:'Language',aes:'Aesthetic',ch:'Page changes',also:'Also'},
+    copied:'Copied ✓ Paste it in a message to me.',copiedIg:'Copied ✓ Paste it in the Instagram chat.',fail:'Couldn’t copy — select the text above instead.'},
+az:{pages:'SƏHİFƏ',pg:n=>'səhifə',order:'Sifariş et:',seeAll:n=>`Bütün ${n} səhifəyə bax`,plus:x=>`${x} buraxılışındakı hər şey, üstəlik:`,more:n=>`+ daha ${n} səhifə`,soon:x=>`Real ${x} nümunəsi tezliklə`,
+    every:x=>`${x} buraxılışındakı hər şey`,intro:(a,n)=>`Əvvəlki bütün ${a} səhifə, üstəlik ardınca gələn ${n} eksklüziv səhifə →`,metaMini:'Səhifələr 1–20',meta:(a,b)=>`Səhifələr 1–${a} + eksklüziv ${a+1}–${b}`,
+    best:'★ ƏN ÇOX SATILAN',prev:'Əvvəlki',next:'Növbəti',example:'Nümunəyə bax',vnote:'Nümunə buraxılış: şəkillər və mətnlər nümunədir. Hər səhifə və bütün dizayn məhz sənin üçün hazırlanır.',vt:(n,p)=>`${n} — nümunə, ${p} səhifə`,
+    tick:['SƏNİN HƏYATIN','SƏNİN ÜZ QABIĞIN','SƏNİN BURAXILIŞIN','MƏŞHUR DEYİLSƏN? PROBLEM DEYİL','SƏNİN ÜÇÜN. SƏNİN HAQQINDA','BAŞ QƏHRƏMAN ENERJİSİ, ÇAPDA'],
+    m:{hi:'Salam, MOOD AZ ♡ Sifariş vermək istəyirəm:',ed:'Buraxılış',name:'Adım',about:'Jurnal kim haqqındadır',occ:'Münasibət',by:'Lazım olan tarix',lang:'Dil',aes:'Estetika',ch:'Səhifə dəyişiklikləri',also:'Əlavə'},
+    copied:'Kopyalandı ✓ Mənə mesajda yapışdır.',copiedIg:'Kopyalandı ✓ Instagram çatında yapışdır.',fail:'Kopyalamaq alınmadı — yuxarıdakı mətni seç.'},
+ru:{pages:'СТРАНИЦ',pg:ruPages,order:'Заказать',seeAll:n=>`Все ${n} ${ruPages(n)}`,plus:x=>`Всё из ${x}, а также:`,more:n=>`+ ещё ${n} ${ruPages(n)}`,soon:x=>`Реальный выпуск ${x} скоро здесь`,
+    every:x=>`Всё из ${x}`,intro:(a,n)=>`Все ${a} ${ruPages(a)} до этого, плюс ${n} эксклюзивных ${ruPages(n)} дальше →`,metaMini:'Страницы 1–20',meta:(a,b)=>`Страницы 1–${a} + эксклюзив ${a+1}–${b}`,
+    best:'★ ХИТ ПРОДАЖ',prev:'Назад',next:'Вперёд',example:'Посмотреть пример',vnote:'Пример выпуска: фото и тексты — для примера. Каждая страница и весь дизайн создаются именно для тебя.',vt:(n,p)=>`${n} — пример, ${p} ${ruPages(p)}`,
+    tick:['ТВОЯ ЖИЗНЬ','ТВОЯ ОБЛОЖКА','ТВОЙ ВЫПУСК','НЕ ЗНАМЕНИТОСТЬ? НЕ ПРОБЛЕМА','СДЕЛАНО ДЛЯ ТЕБЯ. О ТЕБЕ','ЭНЕРГИЯ ГЛАВНОГО ГЕРОЯ — В ПЕЧАТИ'],
+    m:{hi:'Привет, MOOD AZ ♡ Хочу заказать:',ed:'Выпуск',name:'Меня зовут',about:'Журнал о ком',occ:'Повод',by:'Нужно к',lang:'Язык',aes:'Эстетика',ch:'Изменения страниц',also:'Также'},
+    copied:'Скопировано ✓ Вставь это в сообщение мне.',copiedIg:'Скопировано ✓ Вставь это в чат Instagram.',fail:'Не удалось скопировать — выдели текст выше.'}
+};
+
+const EDS = [
+  {id:'mini',name:'MOOD MINI',short:'MINI',price:15,pages:20,cls:'',
+   sub:{en:'THE LITTLE STAR EDITION',az:'KİÇİK ULDUZ BURAXILIŞI',ru:'ВЫПУСК «МАЛЕНЬКАЯ ЗВЕЗДА»'},
+   tag:{en:'Starter',az:'Başlanğıc',ru:'Стартовый'},
+   desc:{en:'A personalised magazine covering the person’s personality, photos, memories and favourite things.',az:'Şəxsin xarakteri, şəkilləri, xatirələri və sevimli şeyləri haqqında fərdi jurnal.',ru:'Персональный журнал о характере человека, его фото, воспоминаниях и любимых вещах.'}},
+  {id:'iconic',name:'MOOD ICONIC',short:'ICONIC',price:25,pages:30,cls:'ic',
+   sub:{en:'THE MAIN CHARACTER EDITION',az:'BAŞ QƏHRƏMAN BURAXILIŞI',ru:'ВЫПУСК «ГЛАВНЫЙ ГЕРОЙ»'},
+   tag:{en:'Most popular',az:'Ən populyar',ru:'Самый популярный'},
+   desc:{en:'A more detailed magazine with interviews, friendship stories, lifestyle features and personal memories.',az:'Müsahibələr, dostluq hekayələri, həyat tərzi materialları və şəxsi xatirələrlə daha ətraflı jurnal.',ru:'Более подробный журнал с интервью, историями дружбы, лайфстайл-рубриками и личными воспоминаниями.'}},
+  {id:'superstar',name:'MOOD SUPERSTAR',short:'SUPERSTAR',price:30,pages:45,cls:'ss',
+   sub:{en:'THE ULTIMATE CELEBRITY EDITION',az:'ƏN BÖYÜK ULDUZ BURAXILIŞI',ru:'ВЫПУСК «НАСТОЯЩАЯ ЗВЕЗДА»'},
+   tag:{en:'Premium',az:'Premium',ru:'Премиум'},
+   desc:{en:'A complete celebrity-inspired magazine with more photos, personal stories, special features and creative sections.',az:'Daha çox şəkil, şəxsi hekayələr, xüsusi materiallar və yaradıcı bölmələrlə tam məşhur jurnalı üslubunda buraxılış.',ru:'Полноценный журнал в стиле звёздного издания: больше фото, личных историй, особых рубрик и творческих разделов.'}}
+];
+
+const P = {
+en:[['The Cover','2–3 portrait photos, full name, nickname and birthday.'],['Editor’s Letter','Name of the gift giver and a short personal message.'],['Meet the Star','Age, hobbies, personality and a short biography.'],['All About Me','3 interesting facts, favourite activities and interests.'],['The Photo Diary','3–5 favourite casual photos.'],['My Aesthetic','3–5 Pinterest-style inspiration pictures, or describe their aesthetic.'],['Fashion Files','2–4 outfit photos or favourite fashion looks.'],['My Favorites','Favourite food, drink, colour, movie and TV show.'],['The Playlist','5 favourite songs and artists.'],['Foodie Edition','Favourite foods, desserts, snacks and café drinks.'],['My People','2–4 photos with close friends or family, and their names.'],['Friendship Memories','2–3 photos with friends and one funny shared memory.'],['Travel Diaries','2–4 travel or outing photos and the places visited.'],['Little Things About Me','5 fun facts, habits or funny personal details.'],['This or That','Answers to 8 quick choices: coffee or tea, summer or winter…'],['My Dream Life','3–5 dreams, goals or places they want to visit.'],['A Special Memory','2–3 photos from one unforgettable day and a short description.'],['Messages for You','2–4 short messages from friends or family.'],['A Letter to You','A personal letter from the person ordering the magazine.'],['The Back Cover','One final photo, a quote or a closing dedication.'],
+['The Interview','Answers to 10 personal and fun interview questions.'],['Childhood Memories','3–5 childhood photos and one childhood story.'],['Then vs. Now','2 childhood photos and 2 recent photos.'],['My Birthday Issue','Birthday photos, favourite birthday memories and birth date.'],['The Friendship Timeline','3–5 photos with their closest friend and how they met.'],['My Celebrity Era','Favourite celebrities, inspirations and 2–3 reference pictures.'],['The Perfect Day','Their ideal day, favourite activities and places.'],['Photo Booth','4–8 selfies, mirror pictures or funny pictures.'],['My Future Self','A personal goal, future plans and a message to their future self.'],['The Final Feature','A special dedication and one favourite photo.'],
+['The People Behind the Star','3–5 photos with family members and short descriptions.'],['My Favorite Places','3–5 photos of favourite locations, cafés or destinations.'],['The Movie of My Life','Movie title, soundtrack and 3–5 moments that would be scenes.'],['My Dream Wardrobe','4–6 outfit inspirations or personal outfit photos.'],['The Best Moments','4–6 photos from their happiest experiences.'],['Unfiltered','4–6 funny, candid or spontaneous pictures.'],['My Personality Report','Answers to 10 personality questions.'],['Things That Remind Me of You','5–8 objects, songs, places or pictures linked to them.'],['The Bucket List','8–10 things they want to experience.'],['A Day in My Life','5–8 photos of an ordinary day, morning to evening.'],['The Quote Collection','5–10 favourite quotes, sayings or personal expressions.'],['Our Inside Jokes','3–5 inside jokes, funny stories and related photos.'],['Letters from Everyone','3–5 longer messages from friends or family.'],['The Legacy Page','A meaningful story, achievement or something they’re proud of.'],['The Final Cover Star','One beautiful portrait, their name and a final dedication.']],
+az:[['Üz qabığı','2–3 portret şəkli, tam ad, ləqəb və doğum günü.'],['Redaktordan məktub','Hədiyyə verənin adı və qısa şəxsi mesaj.'],['Ulduzla tanış olun','Yaş, hobbilər, xarakter və qısa bioqrafiya.'],['Mənim haqqımda hər şey','3 maraqlı fakt, sevimli məşğuliyyətlər və maraqlar.'],['Foto gündəlik','3–5 sevimli gündəlik şəkil.'],['Mənim estetikam','3–5 Pinterest üslubunda ilham şəkli və ya estetikanın təsviri.'],['Moda faylları','2–4 geyim şəkli və ya sevimli moda obrazları.'],['Sevimlilərim','Sevimli yemək, içki, rəng, film və serial.'],['Pleylist','5 sevimli mahnı və ifaçı.'],['Qurman buraxılışı','Sevimli yeməklər, desertlər, qəlyanaltılar və kafe içkiləri.'],['Mənim insanlarım','Yaxın dostlar və ya ailə ilə 2–4 şəkil və onların adları.'],['Dostluq xatirələri','Dostlarla 2–3 şəkil və bir gülməli ortaq xatirə.'],['Səyahət gündəliyi','2–4 səyahət və ya gəzinti şəkli və gedilən yerlər.'],['Mənim haqqımda xırdalıqlar','5 maraqlı fakt, vərdiş və ya gülməli şəxsi detal.'],['Bu, yoxsa o?','8 sürətli seçimə cavab: qəhvə, yoxsa çay, yay, yoxsa qış…'],['Xəyalımdakı həyat','3–5 xəyal, məqsəd və ya getmək istədiyi yerlər.'],['Xüsusi bir xatirə','Unudulmaz bir gündən 2–3 şəkil və qısa təsvir.'],['Sənə mesajlar','Dostlardan və ya ailədən 2–4 qısa mesaj.'],['Sənə məktub','Jurnalı sifariş edən şəxsdən şəxsi məktub.'],['Arxa üz','Son bir şəkil, sitat və ya yekun ithaf.'],
+['Müsahibə','10 şəxsi və əyləncəli müsahibə sualına cavablar.'],['Uşaqlıq xatirələri','3–5 uşaqlıq şəkli və bir uşaqlıq hekayəsi.'],['O vaxt və indi','2 uşaqlıq və 2 son şəkil.'],['Ad günü buraxılışı','Ad günü şəkilləri, sevimli ad günü xatirələri və doğum tarixi.'],['Dostluq xronologiyası','Ən yaxın dostla 3–5 şəkil və necə tanış olduqları.'],['Mənim ulduz dövrüm','Sevimli məşhurlar, ilham mənbələri və 2–3 nümunə şəkil.'],['Mükəmməl gün','İdeal gün, sevimli məşğuliyyətlər və yerlər.'],['Foto kabinə','4–8 selfi, güzgü şəkli və ya gülməli şəkil.'],['Gələcək mən','Şəxsi məqsəd, gələcək planlar və gələcək özünə mesaj.'],['Final məqaləsi','Xüsusi ithaf və bir sevimli şəkil.'],
+['Ulduzun arxasındakı insanlar','Ailə üzvləri ilə 3–5 şəkil və qısa təsvirlər.'],['Sevimli yerlərim','Sevimli məkanlar, kafelər və ya istiqamətlərdən 3–5 şəkil.'],['Həyatımın filmi','Filmin adı, saundtrek və səhnə ola biləcək 3–5 an.'],['Xəyalımdakı qarderob','4–6 geyim ilhamı və ya şəxsi geyim şəkli.'],['Ən gözəl anlar','Ən xoşbəxt anlardan 4–6 şəkil.'],['Filtrsiz','4–6 gülməli, səmimi və ya spontan şəkil.'],['Xarakter hesabatı','10 xarakter sualına cavablar.'],['Səni xatırladan şeylər','Onunla bağlı 5–8 əşya, mahnı, yer və ya şəkil.'],['Arzular siyahısı','Yaşamaq istədiyi 8–10 şey.'],['Həyatımdan bir gün','Səhərdən axşama adi bir gündən 5–8 şəkil.'],['Sitat kolleksiyası','5–10 sevimli sitat, deyim və ya şəxsi ifadə.'],['Bizim zarafatlarımız','3–5 daxili zarafat, gülməli hekayə və əlaqəli şəkillər.'],['Hamıdan məktublar','Dostlardan və ya ailədən 3–5 uzun mesaj.'],['İrs səhifəsi','Mənalı hekayə, nailiyyət və ya fəxr etdiyi bir şey.'],['Son üz qabığı ulduzu','Bir gözəl portret, adı və yekun ithaf.']],
+ru:[['Обложка','2–3 портретных фото, полное имя, прозвище и день рождения.'],['Письмо редактора','Имя дарителя и короткое личное послание.'],['Знакомьтесь, звезда','Возраст, хобби, характер и краткая биография.'],['Всё обо мне','3 интересных факта, любимые занятия и интересы.'],['Фотодневник','3–5 любимых повседневных фото.'],['Моя эстетика','3–5 вдохновляющих картинок в стиле Pinterest или описание эстетики.'],['Модное досье','2–4 фото образов или любимые модные луки.'],['Моё любимое','Любимая еда, напиток, цвет, фильм и сериал.'],['Плейлист','5 любимых песен и исполнителей.'],['Гурманский выпуск','Любимые блюда, десерты, снеки и напитки из кафе.'],['Мои люди','2–4 фото с близкими друзьями или семьёй и их имена.'],['Воспоминания о дружбе','2–3 фото с друзьями и одно смешное общее воспоминание.'],['Дневник путешествий','2–4 фото из поездок или прогулок и места, где побывали.'],['Мелочи обо мне','5 забавных фактов, привычек или смешных деталей.'],['То или это','Ответы на 8 быстрых вопросов: кофе или чай, лето или зима…'],['Жизнь моей мечты','3–5 мечтаний, целей или мест, где хочется побывать.'],['Особенное воспоминание','2–3 фото одного незабываемого дня и короткое описание.'],['Послания для тебя','2–4 коротких послания от друзей или семьи.'],['Письмо тебе','Личное письмо от того, кто заказывает журнал.'],['Задняя обложка','Последнее фото, цитата или завершающее посвящение.'],
+['Интервью','Ответы на 10 личных и весёлых вопросов.'],['Детские воспоминания','3–5 детских фото и одна история из детства.'],['Тогда и сейчас','2 детских фото и 2 недавних.'],['Мой день рождения','Фото с дней рождения, любимые воспоминания и дата рождения.'],['Хроника дружбы','3–5 фото с самым близким другом и история знакомства.'],['Моя звёздная эра','Любимые звёзды, источники вдохновения и 2–3 картинки-референса.'],['Идеальный день','Идеальный день, любимые занятия и места.'],['Фотобудка','4–8 селфи, фото в зеркале или смешных фото.'],['Я в будущем','Личная цель, планы и послание себе в будущее.'],['Финальный материал','Особое посвящение и одно любимое фото.'],
+['Люди за звездой','3–5 фото с членами семьи и короткие описания.'],['Мои любимые места','3–5 фото любимых мест, кафе или направлений.'],['Фильм моей жизни','Название, саундтрек и 3–5 моментов, которые стали бы сценами.'],['Гардероб мечты','4–6 вдохновляющих образов или фото своих нарядов.'],['Лучшие моменты','4–6 фото самых счастливых событий.'],['Без фильтров','4–6 смешных, искренних или спонтанных фото.'],['Отчёт о личности','Ответы на 10 вопросов о характере.'],['То, что напоминает о тебе','5–8 вещей, песен, мест или картинок, связанных с человеком.'],['Список желаний','8–10 вещей, которые хочется испытать.'],['Один день из моей жизни','5–8 фото обычного дня, с утра до вечера.'],['Коллекция цитат','5–10 любимых цитат, высказываний или личных фраз.'],['Наши шутки','3–5 внутренних шуток, смешных историй и связанных фото.'],['Письма от всех','3–5 длинных посланий от друзей или семьи.'],['Страница наследия','Значимая история, достижение или то, чем человек гордится.'],['Финальная звезда обложки','Один красивый портрет, имя и последнее посвящение.']]
+};
+
+const RANGE = {mini:[0,20], iconic:[20,30], superstar:[30,45]};
+const CLS = {mini:'mn', iconic:'ic', superstar:'ss'};
+const STRIPE = {mini:['#FFF2C7','#B9F2F0'], iconic:['#FFF2C7','#F9F5F1'], superstar:['#D9B8FF','#FF65B9']};
+const TXT = /Letter|Messages/, LIST = /Favorites|Playlist|Bucket|This or That|Little Things|Quote|Personality|Interview|Inside Jokes|Perfect Day|Dream Life|Movie|Remind/;
+function lay(i){
+  const t = P.en[i][0];
+  if (i === 0 || i === 44) return '<div class="lay v0"><div class="vc"><span>MOOD</span></div></div>';
+  if (TXT.test(t)) return '<div class="lay v5">' + '<b></b>'.repeat(7) + '</div>';
+  if (LIST.test(t)) return '<div class="lay v6">' + '<span><b></b></span>'.repeat(6) + '</div>';
+  const v = ['<div class="lay v0"><i></i></div>','<div class="lay v1"><i></i><i></i></div>','<div class="lay v2"><i></i><i></i><i></i><i></i></div>','<div class="lay v3"><i></i><div><b></b><b></b><b></b><b></b></div></div>','<div class="lay v4"><i></i></div>','<div class="lay v7"><i></i><i></i></div>'];
+  return v[i % v.length];
+}
+
+let L = 'en', revealed = false;
+
+// remember the English originals once
+$$('[data-i]').forEach(el => { el.dataset.en = el.textContent; });
+$$('[data-ip]').forEach(el => { el.dataset.en = el.placeholder; });
+
+function render(){
+  const d = D[L];
+  document.documentElement.lang = L;
+  $$('[data-i]').forEach(el => { el.textContent = (T[L] && T[L][el.dataset.en]) || el.dataset.en; });
+  $$('[data-ip]').forEach(el => { el.placeholder = (T[L] && T[L][el.dataset.en]) || el.dataset.en; });
+  $$('.lng button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === L));
+
+  const run = d.tick.map(w => `<span>${w}</span><em>✦</em>`).join('');
+  $('#tick').innerHTML = run + run + run + run;
+
+  const inn = revealed ? ' in' : '';
+  $('#eds').innerHTML = EDS.map(e => {
+    const [a,b] = RANGE[e.id], list = P[L].slice(a,b).map(x => x[0]);
+    const shown = list.slice(0,4), rest = list.length - shown.length;
+    const prevName = e.id==='iconic' ? 'Mini' : 'Iconic';
+    return `<article class="ed ${e.cls} reveal${inn}" id="ed-${e.id}">
+  ${e.id==='iconic' ? `<div class="badge">${d.best}</div>` : ''}
+  <button class="ex" type="button" data-view="${e.id}" aria-label="${d.example}: ${e.name}"><img src="samples/${e.id}/01.jpg" alt="" loading="lazy"><span>${d.example}</span></button>
+  <div class="top"><span class="pgs">${e.pages} ${d.pages}</span><span class="tag">${e.tag[L]}</span></div>
+  <div class="bar" aria-hidden="true"><i style="width:${e.pages/45*100}%"></i></div>
+  <h3 ${e.id==='superstar'?'class="chrome" style="-webkit-text-stroke:0"':''}>${e.name}</h3>
+  <div class="sub">${e.sub[L]}</div>
+  <div class="price">${e.price} <small>AZN</small></div>
+  <p>${e.desc[L]}</p>
+  <ul>${e.id!=='mini' ? `<li class="all">${d.plus(prevName)}</li>` : ''}${shown.map(t => `<li>${t}</li>`).join('')}${rest ? `<li>${d.more(rest)}</li>` : ''}</ul>
+  <div class="btns">
+    <a class="btn ${e.id==='mini'?'':'alt'}" href="#order" data-pick="${e.id}">${d.order} ${e.short} · ${e.price} AZN</a>
+    <button class="btn more" type="button" data-view="${e.id}">${d.example}</button>
+    <a class="btn more" href="#shelf-${e.id}">${d.seeAll(e.pages)}</a>
+  </div>
+</article>`;}).join('');
+
+  const checked = (document.querySelector('input[name=pk]:checked') || {}).value || 'iconic';
+  $('#pk').innerHTML = EDS.map(e => `<label><input type="radio" name="pk" value="${e.id}" ${e.id===checked?'checked':''}><b>${e.short}</b><span>${e.pages} ${d.pg(e.pages)} · ${e.price} AZN</span></label>`).join('');
+
+  const scrolls = [...$$('.track')].map(t => t.scrollLeft);
+  $('#shelves').innerHTML = EDS.map(e => {
+    const [a,b] = RANGE[e.id], c = CLS[e.id];
+    const intro = e.id === 'mini' ? '' : `<div class="pg in ${c}"><div class="hd"><span>MOOD AZ</span><span>${e.short}</span></div><strong>${d.every(e.id==='iconic'?'Mini':'Iconic')}</strong><p>${d.intro(a, b-a)}</p></div>`;
+    const pages = P[L].slice(a,b).map(([t,ds],k) => `<div class="pg ${c}"><div class="hd"><span>MOOD AZ · ${e.short}</span><span>P.${a+k+1}</span></div>${lay(a+k)}<h4>${t}</h4><p>${ds}</p><div class="no" aria-hidden="true">${a+k+1}</div></div>`).join('');
+    return `<div class="shelf reveal${inn}" id="shelf-${e.id}">
+    <div class="sh"><div><h3>${e.name}</h3><div class="meta">${e.id==='mini' ? d.metaMini : d.meta(a,b)} · ${e.pages} ${d.pg(e.pages)} · ${e.price} AZN</div></div>
+      <div class="ctl"><button class="nb" type="button" data-dir="-1" aria-label="${d.prev}">←</button><button class="nb" type="button" data-dir="1" aria-label="${d.next}">→</button><button class="btn alt" type="button" data-view="${e.id}">${d.example}</button><a class="btn" href="#order" data-pick="${e.id}">${d.order} ${e.short}</a></div></div>
+    <div class="track" tabindex="0" aria-label="${e.name}">${intro}${pages}</div>
+  </div>`;
+  }).join('');
+  $$('.track').forEach((t,i) => { t.scrollLeft = scrolls[i] || 0; });
+
+  observe();
+  update();
+}
+
+// ---------- order ticket ----------
+const val = id => $('#'+id).value.trim();
+function text(){
+  const m = D[L].m;
+  const e = EDS.find(x => x.id === (document.querySelector('input[name=pk]:checked')||{}).value) || EDS[1];
+  const dt = val('date');
+  const lines = [m.hi, '',
+    `${m.ed}: ${e.name} — ${e.pages} ${D[L].pg(e.pages)} · ${e.price} AZN`,
+    `${m.name}: ${val('who') || '—'}`,
+    `${m.about}: ${val('star') || '—'}`,
+    `${m.occ}: ${val('occ')}`,
+    `${m.by}: ${dt ? dt.split('-').reverse().join('.') : '—'}`,
+    `${m.lang}: ${val('lang')}`,
+    `${m.aes}: ${val('aes')}`];
+  if (val('req')) lines.push(`${m.ch}: ${val('req')}`);
+  if (val('more')) lines.push(`${m.also}: ${val('more')}`);
+  return lines.join('\n');
+}
+function update(){
+  const t = text();
+  $('#out').textContent = t;
+  $('#wa').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
+  $('#ig').href = `https://ig.me/m/${INSTAGRAM}`;
+}
+async function copy(){
+  const t = text();
+  try { await navigator.clipboard.writeText(t); return true; }
+  catch(_) {
+    try { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); const ok = document.execCommand('copy'); a.remove(); return ok; }
+    catch(__) { return false; }
+  }
+}
+$('#form').addEventListener('input', update);
+$('#form').addEventListener('change', update);
+$('#form').addEventListener('submit', ev => ev.preventDefault());
+$('#copy').addEventListener('click', async () => { $('#msg').textContent = await copy() ? D[L].copied : D[L].fail; });
+$('#ig').addEventListener('click', async () => { $('#msg').textContent = await copy() ? D[L].copiedIg : D[L].fail; });
+
+// one listener for everything the script re-draws
+document.addEventListener('click', ev => {
+  const pick = ev.target.closest('[data-pick]');
+  if (pick) { const r = document.querySelector(`input[name=pk][value=${pick.dataset.pick}]`); if (r) { r.checked = true; update(); } }
+  const nb = ev.target.closest('.shelf .nb');
+  if (nb) { const tr = nb.closest('.shelf').querySelector('.track'); tr.scrollBy({left: +nb.dataset.dir * (tr.querySelector('.pg').offsetWidth + 22) * 2, behavior:'smooth'}); }
+  const vw = ev.target.closest('[data-view]');
+  if (vw) openViewer(vw.dataset.view);
+  const lg = ev.target.closest('[data-lang]');
+  if (lg) { setLang(lg.dataset.lang); }
+});
+document.addEventListener('keydown', ev => {
+  const tr = ev.target.closest && ev.target.closest('.track');
+  if (tr && (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft')) { ev.preventDefault(); tr.scrollBy({left:(ev.key==='ArrowRight'?1:-1)*(tr.querySelector('.pg').offsetWidth+22)*2, behavior:'smooth'}); }
+  if (ev.key === 'Escape' && !$('#pop').hidden) closePop();
+  if (!$('#viewer').hidden) {
+    if (ev.key === 'Escape') closeViewer();
+    if (ev.key === 'ArrowRight' && !tr) { ev.preventDefault(); vstep(1); }
+    if (ev.key === 'ArrowLeft' && !tr) { ev.preventDefault(); vstep(-1); }
+  }
+});
+
+// ---------- sample viewer ----------
+let vEd = null, lastFocus = null;
+const vtr = $('#vtrack');
+function vIndex(){ const f = vtr.querySelector('figure'); if (!f) return 0; return Math.round(vtr.scrollLeft / (f.offsetWidth + 16)); }
+function vCount(){ const n = vtr.children.length; $('#vcount').textContent = `${Math.min(vIndex() + 1, n)} / ${n}`; }
+function vstep(d){ const f = vtr.querySelector('figure'); if (!f) return; vtr.scrollBy({left: d * (f.offsetWidth + 16), behavior: 'smooth'}); }
+function openViewer(id){
+  const e = EDS.find(x => x.id === id); if (!e) return;
+  vEd = id; lastFocus = document.activeElement;
+  const d = D[L];
+  $('#vt').textContent = d.vt(e.name, e.pages);
+  $('#vnote').textContent = d.vnote;
+  $('#vorder').textContent = `${d.order} ${e.short} · ${e.price} AZN`;
+  $('#vorder').dataset.pick = id;
+  $('#vprev').setAttribute('aria-label', d.prev); $('#vnext').setAttribute('aria-label', d.next);
+  vtr.innerHTML = Array.from({length: e.pages}, (_, i) => `<figure><img src="samples/${id}/${String(i+1).padStart(2,'0')}.jpg" alt="${e.name} ${i+1}" loading="${i < 3 ? 'eager' : 'lazy'}"></figure>`).join('');
+  $('#viewer').hidden = false;
+  vtr.scrollLeft = 0; vCount();
+  $('#vclose').focus();
+}
+function closeViewer(){ $('#viewer').hidden = true; vtr.innerHTML = ''; vEd = null; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+vtr.addEventListener('scroll', () => { clearTimeout(vtr._t); vtr._t = setTimeout(vCount, 60); });
+$('#vprev').addEventListener('click', () => vstep(-1));
+$('#vnext').addEventListener('click', () => vstep(1));
+$('#vclose').addEventListener('click', closeViewer);
+$('#vorder').addEventListener('click', closeViewer);
+$('#viewer').addEventListener('click', ev => { if (ev.target.id === 'viewer') closeViewer(); });
+
+// ---------- reveal on scroll ----------
+let io = null;
+function observe(){
+  const els = $$('.reveal:not(.in)');
+  if (!('IntersectionObserver' in window)) { els.forEach(el => el.classList.add('in')); return; }
+  if (!io) io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), {threshold:.12});
+  els.forEach(el => io.observe(el));
+}
+setTimeout(() => { revealed = true; $$('.reveal').forEach(el => el.classList.add('in')); }, 2500);
+
+// ---------- language: popup on first visit, switch in the menu ----------
+function closePop(){ $('#pop').hidden = true; }
+function setLang(l){
+  if (!D[l]) return;
+  L = l;
+  try { localStorage.setItem('moodaz-lang', l); } catch(_) {}
+  render();
+  closePop();
+}
+let saved = null;
+try { saved = localStorage.getItem('moodaz-lang'); } catch(_) {}
+if (saved && D[saved]) { L = saved; render(); }
+else { render(); $('#pop').hidden = false; }
+
+// ---------- motion extras (mouse only, motion allowed) ----------
+if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) {
+  $('#eds').addEventListener('pointermove', e => {
+    const c = e.target.closest('.ed'); if (!c) return;
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--ry', ((e.clientX-r.left)/r.width-.5)*10+'deg');
+    c.style.setProperty('--rx', -((e.clientY-r.top)/r.height-.5)*10+'deg');
+  });
+  $('#eds').addEventListener('pointerout', e => { const c = e.target.closest('.ed'); if (c && !c.contains(e.relatedTarget)) { c.style.setProperty('--rx','0deg'); c.style.setProperty('--ry','0deg'); } });
+  const hero = $('.hero');
+  let last = 0;
+  hero.addEventListener('pointermove', e => {
+    const now = performance.now(); if (now - last < 60) return; last = now;
+    const s = document.createElement('span');
+    s.textContent = '✦';
+    s.setAttribute('aria-hidden','true');
+    s.style.cssText = `position:fixed;left:${e.clientX}px;top:${e.clientY}px;pointer-events:none;z-index:30;color:${Math.random()>.5?'#F9F5F1':'#FFF2C7'};font-size:${12+Math.random()*12}px;transition:transform .9s ease-out,opacity .9s;transform:translate(-50%,-50%)`;
+    document.body.appendChild(s);
+    requestAnimationFrame(() => { s.style.transform = `translate(-50%,${-40-Math.random()*30}px) rotate(${Math.random()*180}deg)`; s.style.opacity = '0'; });
+    setTimeout(() => s.remove(), 950);
+  });
+}
+}
+</script>
+</body>
+</html>
